@@ -28,6 +28,7 @@
     let stored = null;
     let operator = null;
     let fresh = true;
+    const click = new Audio("click.mp3");
 
     function calculate(a, b, op) {
       if (op === "+") return a + b;
@@ -37,6 +38,8 @@
     }
 
     function press(key) {
+      click.currentTime = 0;
+      click.play();
       if (current === "error") { current = "0"; stored = null; operator = null; fresh = true; }
       if (key === "C") {
         current = "0"; stored = null; operator = null; fresh = true;
