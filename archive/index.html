@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>metal archive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="top">
+    <h1><a href="index.html">Metal Archive</a></h1>
+    <form>
+      <input name="search" aria-label="search" placeholder="band, album, country...">
+      <button>search</button>
+    </form>
+  </div>
+
+  <!-- script.js puts the letters from A to Z in here -->
+  <div id="letters"></div>
+
+  <div id="page">
+    <div id="menu">
+      <h3>Archive</h3>
+      <a href="index.html">all bands</a>
+      <a href="?random">random band</a>
+      <h3>Countries</h3>
+      <!-- script.js puts the countries in here -->
+      <div id="countries"></div>
+      <h3>Elsewhere</h3>
+      <a href="../index.html">back home</a>
+      <a href="https://www.metal-archives.com">the real one</a>
+    </div>
+
+    <!-- script.js puts the list or the band in here -->
+    <div id="content"></div>
+  </div>
+
+  <div id="bottom">best viewed in the dark</div>
+
+  <script src="bands.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
