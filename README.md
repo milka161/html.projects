@@ -2,12 +2,14 @@
 
 A place for small HTML and CSS things I build to try stuff out. Single pages, little layout experiments, the occasional bit of JavaScript. Nothing here is meant to be a finished product, it's just me playing around.
 
-## Looking at them
+## Look at them
 
-Every project is a plain `.html` file (sometimes with its own CSS next to it). To view one, just open the file in a browser, or click it here on GitHub and hit **Preview** / open the raw file.
+Click a button and the page opens as a real website. All of them together: **[milka161.github.io/html.projects](https://milka161.github.io/html.projects/)**
 
-## Inside
+<!-- projects -->
+Nothing here yet, the first project is on its way.
+<!-- /projects -->
 
-- `index.html` — a small starting page
+## Adding one
 
-More gets added whenever I feel like building something.
+Put a `.html` file in here, or a folder with an `index.html`, and push. The button shows up by itself after about a minute, with the `<title>` of the page as its name.
