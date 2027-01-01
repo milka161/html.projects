@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>color palette</title>
+  <style>
+    body { margin: 0; height: 100vh; display: flex; flex-direction: column; font-family: system-ui, sans-serif; }
+    #palette { flex: 1; display: flex; }
+    #palette button { flex: 1; border: 0; font: bold 1.1rem "Courier New", monospace; cursor: pointer; }
+    footer { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 16px; background: #1c1e29; color: white; }
+    footer button { padding: 10px 20px; border: 0; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+    @media (max-width: 600px) { #palette { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <div id="palette"></div>
+  <footer>
+    <button id="new">new colors</button>
+    <span id="info">click a color to copy it</span>
+  </footer>
+  <script>
+    const info = document.getElementById("info");
+
+    function toHex(h, s, l) {
+      const part = n => {
+        const k = (n + h / 30) % 12;
+        const value = l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+        return Math.round(value * 255).toString(16).padStart(2, "0");
+      };
+      return "#" + part(0) + part(8) + part(4);
+    }
+
+    function newPalette() {
+      const palette = document.getElementById("palette");
+      const start = Math.random() * 360;
+      const step = 15 + Math.random() * 45;
+      palette.innerHTML = "";
+      for (let i = 0; i < 5; i++) {
+        const light = 0.25 + i * 0.14;
+        const color = toHex((start + i * step) % 360, 0.6, light);
+        const button = document.createElement("button");
+        button.textContent = color;
+        button.style.background = color;
+        button.style.color = light > 0.5 ? "black" : "white";
+        button.onclick = async () => {
+          try { await navigator.clipboard.writeText(color); info.textContent = color + " copied"; }
+          catch { info.textContent = color; }
+        };
+        palette.append(button);
+      }
+    }
+
+    document.getElementById("new").onclick = newPalette;
+    newPalette();
+  </script>
+</body>
+</html>
