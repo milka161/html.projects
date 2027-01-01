@@ -1,6 +1,6 @@
 # html.projects
 
-A place for small HTML and CSS things I build to try stuff out. Single pages, little layout experiments, the occasional bit of JavaScript. Nothing here is meant to be a finished product, it's just me playing around.
+A place for small HTML and CSS things I build to try stuff out. Single pages, little layout experiments, the occasional bit of JavaScript. Nothing here is meant to be a finished product, it's just me playing around and learning my html skills.
 
 ## Look at them
 
