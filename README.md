@@ -7,7 +7,6 @@ A place for small HTML and CSS things I build to try stuff out. Single pages, li
 Click a button and the page opens as a real website. All of them together: **[milka161.github.io/html.projects](https://milka161.github.io/html.projects/)**
 
 <!-- projects -->
-<a href="https://milka161.github.io/html.projects/horizon/"><picture><source media="(prefers-color-scheme: dark)" srcset="buttons/horizon-night.svg"><img src="buttons/horizon-day.svg" height="44" alt="Bring Me The Horizon"></picture></a>
 <a href="https://milka161.github.io/html.projects/calculator.html"><picture><source media="(prefers-color-scheme: dark)" srcset="buttons/calculator-night.svg"><img src="buttons/calculator-day.svg" height="44" alt="calculator"></picture></a>
 <a href="https://milka161.github.io/html.projects/gallery/"><picture><source media="(prefers-color-scheme: dark)" srcset="buttons/gallery-night.svg"><img src="buttons/gallery-day.svg" height="44" alt="gallery"></picture></a>
 <a href="https://milka161.github.io/html.projects/lorna/"><picture><source media="(prefers-color-scheme: dark)" srcset="buttons/lorna-night.svg"><img src="buttons/lorna-day.svg" height="44" alt="Lorna Shore"></picture></a>
