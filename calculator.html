@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>calculator</title>
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-content: center; background: #e9e4f5; font-family: system-ui, sans-serif; }
-    main { width: 280px; padding: 20px; border-radius: 20px; background: #2b2540; }
-    output { display: block; height: 60px; line-height: 60px; margin-bottom: 14px; padding: 0 12px; border-radius: 10px; background: #1b1729; color: white; font-size: 1.8rem; text-align: right; overflow: hidden; }
-    #keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    button { height: 56px; border: 0; border-radius: 12px; background: #463d66; color: white; font-size: 1.3rem; cursor: pointer; }
-    button:hover { background: #5a4f82; }
-    .op { background: #a06cd5; }
+    body { margin: 20px; background: #808080; color: #FF0000; font-family: "Times New Roman", serif; }
+    main { width: 260px; padding: 8px; background: #A9A9A9; border: 4px outset #D3D3D3; }
+    output { display: block; height: 40px; line-height: 40px; margin-bottom: 8px; padding: 0 6px; background: #FFFFFF; border: 3px inset #D3D3D3; font: 28px/40px "Courier New", monospace; text-align: right; overflow: hidden; }
+    #keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+    button { height: 44px; background: #D3D3D3; border: 3px outset #FFFFFF; color: #000000; font: 20px "Times New Roman", serif; }
+    button:active { border-style: inset; }
+    .op { color: #FF0000; font-weight: bold; }
     .wide { grid-column: span 2; }
   </style>
 </head>
 <body>
+  <h1>calculator</h1>
   <main>
     <output id="screen">0</output>
     <div id="keys"></div>
