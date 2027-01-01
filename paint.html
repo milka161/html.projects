@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>paint</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #808080; color: #FF0000; font-family: "Times New Roman", serif; }
+    h1 { margin: 12px 0; font-size: 44px; letter-spacing: 3px; text-shadow: 2px 2px 0 #D3D3D3; }
+    main { box-sizing: border-box; width: 680px; max-width: 98vw; padding: 8px; background: #A9A9A9; border: 4px outset #D3D3D3; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin-bottom: 8px; }
+    button { height: 40px; padding: 0 12px; background: #D3D3D3; border: 3px outset #FFFFFF; color: #000000; font: 18px "Times New Roman", serif; }
+    button:active, button.on { border-style: inset; }
+    button.on { color: #FF0000; font-weight: bold; }
+    label { margin-left: auto; color: #000000; font-size: 18px; }
+    input[type=range] { width: 110px; vertical-align: middle; accent-color: #FF0000; }
+    canvas { display: block; box-sizing: border-box; width: 100%; background: #FFFFFF; border: 3px inset #D3D3D3; cursor: crosshair; touch-action: none; image-rendering: pixelated; }
+    #colors { margin: 8px 0 0; }
+    #colors button { width: 27px; height: 32px; padding: 0; }
+    #now { width: 50px; height: 50px; margin-right: 6px; border: 3px inset #D3D3D3; }
+    #own { box-sizing: border-box; width: 36px; height: 32px; padding: 0; border: 3px outset #FFFFFF; background: #D3D3D3; }
+  </style>
+</head>
+<body>
+  <h1>paint</h1>
+  <main>
+    <div class="row">
+      <button data-tool="pen">pen</button>
+      <button data-tool="bucket">bucket</button>
+      <button data-tool="eraser">eraser</button>
+      <button id="undo">undo</button>
+      <button id="clear">clear</button>
+      <button id="save">save</button>
+      <label>size <input type="range" id="size" min="1" max="40" value="5"></label>
+    </div>
+    <canvas id="paper" width="640" height="400"></canvas>
+    <div class="row" id="colors">
+      <div id="now"></div>
+      <input type="color" id="own" aria-label="own color" title="own color">
+    </div>
+  </main>
+  <script>
+    const paper = document.getElementById("paper");
+    const draw = paper.getContext("2d", { willReadFrequently: true });
+    const own = document.getElementById("own");
+    const colors = ["#000000", "#808080", "#ffffff", "#800000", "#ff0000", "#ff8000", "#ffff00", "#008000", "#00ff00", "#008080", "#00ffff", "#000080", "#0000ff", "#800080", "#ff00ff", "#ffc0cb", "#8b4513", "#ffdbac"];
+    let tool = "pen";
+    let color = "#000000";
+    let last = null;
+    let steps = [];
+
+    function pickTool(name) {
+      tool = name;
+      document.querySelectorAll("[data-tool]").forEach(button => button.classList.toggle("on", button.dataset.tool === name));
+    }
+
+    function pickColor(value) {
+      color = value;
+      own.value = value;
+      document.getElementById("now").style.background = value;
+      if (tool === "eraser") pickTool("pen");
+    }
+
+    function remember() {
+      steps.push(draw.getImageData(0, 0, paper.width, paper.height));
+      if (steps.length > 20) steps.shift();
+    }
+
+    function position(event) {
+      const box = paper.getBoundingClientRect();
+      const border = paper.clientLeft;
+      return {
+        x: Math.floor((event.clientX - box.left - border) * paper.width / paper.clientWidth),
+        y: Math.floor((event.clientY - box.top - border) * paper.height / paper.clientHeight)
+      };
+    }
+
+    function dot(x, y) {
+      const size = Number(document.getElementById("size").value);
+      const r = size / 2;
+      draw.fillStyle = tool === "eraser" ? "#ffffff" : color;
+      for (let row = 0; row < size; row++) {
+        const half = Math.round(Math.sqrt(r * r - (row + 0.5 - r) ** 2));
+        const width = Math.max(1, half * 2);
+        draw.fillRect(x - Math.floor(width / 2), y - Math.floor(r) + row, width, 1);
+      }
+    }
+
+    function line(from, to) {
+      const length = Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y), 1);
+      for (let i = 0; i <= length; i++) {
+        dot(Math.round(from.x + (to.x - from.x) * i / length), Math.round(from.y + (to.y - from.y) * i / length));
+      }
+    }
+
+    function fill(x, y) {
+      const w = paper.width, h = paper.height;
+      if (x < 0 || y < 0 || x >= w || y >= h) return;
+      const image = draw.getImageData(0, 0, w, h);
+      const pixels = new Uint32Array(image.data.buffer);
+      const [r, g, b] = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16));
+      const fresh = (255 << 24 | b << 16 | g << 8 | r) >>> 0;
+      const old = pixels[y * w + x];
+      if (old === fresh) return;
+      const todo = [y * w + x];
+      pixels[todo[0]] = fresh;
+      while (todo.length) {
+        const i = todo.pop();
+        const column = i % w;
+        const near = [i - w, i + w, column > 0 ? i - 1 : -1, column < w - 1 ? i + 1 : -1];
+        for (const n of near) {
+          if (n >= 0 && n < pixels.length && pixels[n] === old) { pixels[n] = fresh; todo.push(n); }
+        }
+      }
+      draw.putImageData(image, 0, 0);
+    }
+
+    function clearPaper() {
+      draw.fillStyle = "#ffffff";
+      draw.fillRect(0, 0, paper.width, paper.height);
+    }
+
+    function undo() {
+      if (steps.length) draw.putImageData(steps.pop(), 0, 0);
+    }
+
+    paper.addEventListener("pointerdown", event => {
+      if (event.button !== 0 || last) return;
+      const spot = position(event);
+      remember();
+      if (tool === "bucket") { fill(spot.x, spot.y); return; }
+      paper.setPointerCapture(event.pointerId);
+      last = spot;
+      line(spot, spot);
+    });
+
+    paper.addEventListener("pointermove", event => {
+      if (!last) return;
+      const spot = position(event);
+      line(last, spot);
+      last = spot;
+    });
+
+    paper.addEventListener("pointerup", () => last = null);
+    paper.addEventListener("pointercancel", () => last = null);
+
+    for (const value of colors) {
+      const button = document.createElement("button");
+      button.style.background = value;
+      button.title = value;
+      button.onclick = () => pickColor(value);
+      document.getElementById("colors").insertBefore(button, own);
+    }
+
+    document.querySelectorAll("[data-tool]").forEach(button => button.onclick = () => pickTool(button.dataset.tool));
+    own.oninput = () => pickColor(own.value);
+    document.getElementById("undo").onclick = undo;
+    document.getElementById("clear").onclick = () => { remember(); clearPaper(); };
+    document.getElementById("save").onclick = () => {
+      const link = document.createElement("a");
+      link.download = "my-picture.png";
+      link.href = paper.toDataURL("image/png");
+      link.click();
+    };
+    addEventListener("keydown", event => {
+      if ((event.ctrlKey || event.metaKey) && event.key === "z") { event.preventDefault(); undo(); }
+    });
+
+    clearPaper();
+    pickTool("pen");
+    pickColor("#000000");
+  </script>
+</body>
+</html>
