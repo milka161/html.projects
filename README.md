@@ -8,10 +8,6 @@ Click a button and the page opens as a real website. All of them together: **[mi
 
 <!-- projects -->
 <a href="https://milka161.github.io/html.projects/calculator.html"><picture><source media="(prefers-color-scheme: dark)" srcset="buttons/calculator-night.svg"><img src="buttons/calculator-day.svg" height="44" alt="calculator"></picture></a>
-<a href="https://milka161.github.io/html.projects/clock.html"><picture><source media="(prefers-color-scheme: dark)" srcset="buttons/clock-night.svg"><img src="buttons/clock-day.svg" height="44" alt="clock"></picture></a>
-<a href="https://milka161.github.io/html.projects/colors.html"><picture><source media="(prefers-color-scheme: dark)" srcset="buttons/colors-night.svg"><img src="buttons/colors-day.svg" height="44" alt="color palette"></picture></a>
-<a href="https://milka161.github.io/html.projects/snake.html"><picture><source media="(prefers-color-scheme: dark)" srcset="buttons/snake-night.svg"><img src="buttons/snake-day.svg" height="44" alt="snake"></picture></a>
-<a href="https://milka161.github.io/html.projects/todo.html"><picture><source media="(prefers-color-scheme: dark)" srcset="buttons/todo-night.svg"><img src="buttons/todo-day.svg" height="44" alt="to-do list"></picture></a>
 <!-- /projects -->
 
 ## Adding one
