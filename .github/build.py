@@ -34,11 +34,12 @@ def pixels(name, path):
         s = s.rstrip() + "..."
     return s
 
-def fill(file, block):
-    text = file.read_text(encoding="utf-8")
-    new, n = re.subn(r"(<!-- projects -->).*?(<!-- /projects -->)", lambda m: f"{m[1]}\n{block}\n{m[2]}", text, flags=re.S)
-    if n != 1: raise SystemExit(f"{file.name} needs the markers <!-- projects --> and <!-- /projects --> exactly once")
-    file.write_text(new, encoding="utf-8", newline="\n")
+def fill(file, start, end, block):
+    """Replaces what is between start and end. If they are gone the file stays as it is, the pages still go online."""
+    text = file.read_text(encoding="utf-8") if file.exists() else ""
+    new, n = re.subn(f"({start}).*?([ \\t]*{end})", lambda m: f"{m[1]}\n{block}\n{m[2]}", text, count=1, flags=re.S)
+    if n: file.write_text(new, encoding="utf-8", newline="\n")
+    else: print(f"::warning::{file.name} has no place for the projects ({start} ... {end}), left as it is")
 
 found = projects(); shutil.rmtree(BUTTONS, ignore_errors=True); readme, links, used = [], [], set()
 for name, path in found:
@@ -49,6 +50,6 @@ for name, path in found:
         save(slug, th, W, H, safe, box(W, H, t) + [letters(label, 32, 22, u, [t['letter'], t['light'], t['shade']])], str(BUTTONS))
     readme.append(f'<a href="{URL}{quote(path)}"><picture><source media="(prefers-color-scheme: dark)" srcset="buttons/{slug}-night.svg"><img src="buttons/{slug}-day.svg" height="44" alt="{safe}"></picture></a>')
     links.append(f'      <a href="{quote(path)}">{html.escape(name)}</a>')
-fill(ROOT / "README.md", "\n".join(readme) if readme else "Nothing here yet, the first project is on its way.")
-fill(ROOT / "index.html", "\n".join(links) if links else "      <p>nothing here yet, the first project is on its way</p>")
+fill(ROOT / "README.md", "<!-- projects -->", "<!-- /projects -->", "\n".join(readme) if readme else "Nothing here yet, the first project is on its way.")
+fill(ROOT / "index.html", "<nav[^>]*>", "</nav>", "\n".join(links) if links else "      <p>nothing here yet, the first project is on its way</p>")
 print(len(found), "projects:", found)
