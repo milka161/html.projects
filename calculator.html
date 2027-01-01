@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>calculator</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-content: center; background: #e9e4f5; font-family: system-ui, sans-serif; }
+    main { width: 280px; padding: 20px; border-radius: 20px; background: #2b2540; }
+    output { display: block; height: 60px; line-height: 60px; margin-bottom: 14px; padding: 0 12px; border-radius: 10px; background: #1b1729; color: white; font-size: 1.8rem; text-align: right; overflow: hidden; }
+    #keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    button { height: 56px; border: 0; border-radius: 12px; background: #463d66; color: white; font-size: 1.3rem; cursor: pointer; }
+    button:hover { background: #5a4f82; }
+    .op { background: #a06cd5; }
+    .wide { grid-column: span 2; }
+  </style>
+</head>
+<body>
+  <main>
+    <output id="screen">0</output>
+    <div id="keys"></div>
+  </main>
+  <script>
+    const screen = document.getElementById("screen");
+    let current = "0";
+    let stored = null;
+    let operator = null;
+    let fresh = true;
+
+    function calculate(a, b, op) {
+      if (op === "+") return a + b;
+      if (op === "-") return a - b;
+      if (op === "*") return a * b;
+      return a / b;
+    }
+
+    function press(key) {
+      if (current === "error") { current = "0"; stored = null; operator = null; fresh = true; }
+      if (key === "C") {
+        current = "0"; stored = null; operator = null; fresh = true;
+      } else if (key === "del") {
+        current = fresh || current.length < 2 ? "0" : current.slice(0, -1);
+      } else if ("0123456789.".includes(key)) {
+        if (fresh) { current = key === "." ? "0." : key; fresh = false; }
+        else if (key === "." && current.includes(".")) return;
+        else if (current.length < 12) current = current === "0" && key !== "." ? key : current + key;
+      } else {
+        if (operator && !fresh) {
+          const result = calculate(stored, Number(current), operator);
+          current = Number.isFinite(result) ? String(Number(result.toPrecision(10))) : "error";
+        }
+        stored = Number(current);
+        operator = key === "=" ? null : key;
+        fresh = true;
+      }
+      screen.textContent = current;
+    }
+
+    for (const key of ["C", "del", "/", "7", "8", "9", "*", "4", "5", "6", "-", "1", "2", "3", "+", "0", ".", "="]) {
+      const button = document.createElement("button");
+      button.textContent = key;
+      if ("/*-+=".includes(key)) button.className = "op";
+      if (key === "C" || key === "0") button.className = "wide";
+      button.onclick = () => press(key);
+      document.getElementById("keys").append(button);
+    }
+
+    addEventListener("keydown", event => {
+      const key = { Enter: "=", Backspace: "del", Escape: "C", ",": "." }[event.key] || event.key;
+      if (key.length === 1 && "0123456789.+-*/=C".includes(key) || key === "del") { event.preventDefault(); press(key); }
+    });
+  </script>
+</body>
+</html>
