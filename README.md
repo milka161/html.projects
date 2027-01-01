@@ -8,6 +8,7 @@ Click a button and the page opens as a real website. All of them together: **[mi
 
 <!-- projects -->
 <a href="https://milka161.github.io/html.projects/calculator.html"><picture><source media="(prefers-color-scheme: dark)" srcset="buttons/calculator-night.svg"><img src="buttons/calculator-day.svg" height="44" alt="calculator"></picture></a>
+<a href="https://milka161.github.io/html.projects/lorna/"><picture><source media="(prefers-color-scheme: dark)" srcset="buttons/lorna-night.svg"><img src="buttons/lorna-day.svg" height="44" alt="Lorna Shore"></picture></a>
 <!-- /projects -->
 
 ## Adding one
